@@ -1,0 +1,46 @@
+{
+  "name": "Traffix — Transportation Engineering Platform",
+  "short_name": "Traffix Field",
+  "description": "Field data collection for transportation engineering studies. Works offline.",
+  "start_url": "/field",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f8fa",
+  "theme_color": "#14243a",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My tasks",
+      "short_name": "Tasks",
+      "url": "/field",
+      "description": "Open assigned fieldwork tasks"
+    },
+    {
+      "name": "Sync queue",
+      "short_name": "Queue",
+      "url": "/field/queue",
+      "description": "View records waiting to upload"
+    }
+  ]
+}

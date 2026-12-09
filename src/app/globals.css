@@ -1,26 +1,301 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   TRAFFIX DESIGN TOKENS
+   Transportation Engineering & Intelligence Platform
+   --------------------------------------------------------------------------
+   Tailwind v4 reads the `@theme` block and generates utility classes from it,
+   so every colour/spacing decision lives here rather than being scattered as
+   arbitrary values across components.
+   ========================================================================== */
+
+@theme {
+  /* --- Brand surfaces ---------------------------------------------------- */
+  --color-navy-50: #f2f5f9;
+  --color-navy-100: #e2e9f1;
+  --color-navy-200: #c6d3e3;
+  --color-navy-300: #9db1cb;
+  --color-navy-400: #6d87ac;
+  --color-navy-500: #4c6991;
+  --color-navy-600: #3b5376;
+  --color-navy-700: #2f4260;
+  --color-navy-800: #1d3350;
+  --color-navy-900: #14243a; /* Deep navy — primary brand surface */
+  --color-navy-950: #0d1826;
+
+  --color-charcoal-700: #2c3845;
+  --color-charcoal-800: #202a35; /* Dark charcoal */
+  --color-charcoal-900: #171e27;
+
+  /* --- Engineering blue (primary action) --------------------------------- */
+  --color-engineering-50: #eff6ff;
+  --color-engineering-100: #dbeafe;
+  --color-engineering-200: #bfdbfe;
+  --color-engineering-300: #8ec0ea;
+  --color-engineering-400: #5a9bd5;
+  --color-engineering-500: #3b7cbd;
+  --color-engineering-600: #2864a5; /* Engineering blue */
+  --color-engineering-700: #205289;
+  --color-engineering-800: #1c446f;
+  --color-engineering-900: #1a3a5c;
+
+  /* --- Muted green (validated / success / positive delta) ---------------- */
+  --color-moss-50: #f0f8f5;
+  --color-moss-100: #daeee5;
+  --color-moss-200: #b7ddcd;
+  --color-moss-300: #88c4ae;
+  --color-moss-400: #57a68c;
+  --color-moss-500: #36866b; /* Muted green */
+  --color-moss-600: #2a6c56;
+  --color-moss-700: #235646;
+  --color-moss-800: #1e4639;
+  --color-moss-900: #1a3b31;
+
+  /* --- Amber (pending / warning / estimated values) ---------------------- */
+  --color-amber-50: #fdf8ed;
+  --color-amber-100: #faedcf;
+  --color-amber-200: #f4d89c;
+  --color-amber-300: #ecbc62;
+  --color-amber-400: #e5a33c;
+  --color-amber-500: #d89b36; /* Amber */
+  --color-amber-600: #b87a24;
+  --color-amber-700: #955c1f;
+  --color-amber-800: #7a4a20;
+  --color-amber-900: #663e1e;
+
+  /* --- Clay (rejected / error / negative delta) -------------------------- */
+  --color-clay-50: #fdf4f3;
+  --color-clay-100: #fce7e5;
+  --color-clay-200: #fad3cf;
+  --color-clay-300: #f5b2ac;
+  --color-clay-400: #ec847b;
+  --color-clay-500: #dd5a4e;
+  --color-clay-600: #c33f33;
+  --color-clay-700: #a33227;
+  --color-clay-800: #872d24;
+  --color-clay-900: #712b23;
+
+  /* --- Neutral greys ----------------------------------------------------- */
+  --color-ink-50: #f7f8fa; /* Off-white — application background */
+  --color-ink-100: #eef0f4;
+  --color-ink-200: #dfe3ea;
+  --color-ink-300: #c7cdd8;
+  --color-ink-400: #9ba3b2;
+  --color-ink-500: #6b7280; /* Neutral grey */
+  --color-ink-600: #545b68;
+  --color-ink-700: #434954;
+  --color-ink-800: #333841;
+  --color-ink-900: #22262d;
+
+  /* --- Semantic aliases -------------------------------------------------- */
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f7f8fa;
+  --color-surface-raised: #ffffff;
+  --color-border-subtle: #e4e7ed;
+  --color-border-strong: #c7cdd8;
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Engineering data is often tabular; a dedicated numeric scale keeps
+     columns aligned and legible at small sizes. */
+  --text-data-xs: 0.6875rem;
+  --text-data-xs--line-height: 1rem;
+  --text-data-sm: 0.8125rem;
+  --text-data-sm--line-height: 1.125rem;
+
+  /* --- Elevation (restrained) ------------------------------------------- */
+  --shadow-panel: 0 1px 2px 0 rgb(20 36 58 / 0.04),
+    0 1px 3px 0 rgb(20 36 58 / 0.06);
+  --shadow-raised: 0 2px 4px -1px rgb(20 36 58 / 0.06),
+    0 4px 12px -2px rgb(20 36 58 / 0.08);
+  --shadow-overlay: 0 8px 24px -4px rgb(20 36 58 / 0.14),
+    0 2px 6px -2px rgb(20 36 58 / 0.08);
+
+  /* --- Radii (tight, engineering-software feel) ------------------------- */
+  --radius-panel: 0.375rem;
+  --radius-control: 0.25rem;
+
+  /* --- Chart series palette --------------------------------------------- */
+  --color-series-1: #2864a5;
+  --color-series-2: #36866b;
+  --color-series-3: #d89b36;
+  --color-series-4: #6d87ac;
+  --color-series-5: #a33227;
+  --color-series-6: #57a68c;
+  --color-series-7: #8ec0ea;
+  --color-series-8: #955c1f;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ==========================================================================
+   BASE LAYER
+   ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-border-subtle);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-ink-800);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Numeric cells: tabular figures so digits line up column-to-column. */
+  .tabular,
+  td.numeric,
+  th.numeric {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy-900);
+    font-weight: 600;
+    letter-spacing: -0.011em;
+  }
+
+  /* Visible, consistent focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-engineering-600);
+    outline-offset: 2px;
+  }
+
+  /* Honour reduced-motion preferences across the app. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   COMPONENT PRIMITIVES
+   Small set of repeated patterns. Anything more complex belongs in a React
+   component rather than here.
+   ========================================================================== */
+
+@layer components {
+  /* Thin scrollbars inside data panes so tables keep their width budget. */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-ink-300);
+    border-radius: 4px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-ink-400);
+  }
+
+  /* Hairline grid used by map legends and matrix tables. */
+  .hairline-grid {
+    background-image: linear-gradient(
+        to right,
+        var(--color-border-subtle) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, var(--color-border-subtle) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+}
+
+/* ==========================================================================
+   LEAFLET OVERRIDES
+   Leaflet ships its own stylesheet; these rules align it with the Traffix
+   design language without forking the library CSS.
+   ========================================================================== */
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: var(--color-ink-100);
+  z-index: 0;
+}
+
+.leaflet-control-container .leaflet-control-zoom {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.leaflet-control-container .leaflet-control-zoom a {
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-border-subtle);
+  color: var(--color-navy-900);
+  font-weight: 500;
+}
+
+.leaflet-control-container .leaflet-control-zoom a:hover {
+  background-color: var(--color-ink-50);
+}
+
+.leaflet-control-attribution {
+  background-color: rgb(255 255 255 / 0.82) !important;
+  color: var(--color-ink-500) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-overlay);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 200px;
+}
+
+/* Stop markers are drawn as divIcons; strip the default white box. */
+.traffix-div-icon {
+  background: transparent;
+  border: none;
+}
+
+/* ==========================================================================
+   PRINT — report previews should print cleanly without the app chrome.
+   ========================================================================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .print-break-before {
+    break-before: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
 }
