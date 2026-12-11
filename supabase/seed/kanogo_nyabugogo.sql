@@ -41,7 +41,7 @@
 --
 -- HOW TO RUN
 -- ----------
--- Run this AFTER applying migrations 0001–0009 and creating your account.
+-- Run this AFTER applying all migrations and creating your account.
 -- Set the two variables below, then execute the whole file.
 -- ===========================================================================
 

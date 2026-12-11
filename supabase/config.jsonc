@@ -1,0 +1,27 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+
+  // Identifies the project to the Supabase CLI.
+  //
+  // This is the TRAFFIX project reference. It is NOT a secret: the same value
+  // appears in the public API URL (https://<ref>.supabase.co), which ships in
+  // the browser bundle. Access is governed by the API keys and by Row Level
+  // Security, not by this reference being hidden.
+  "project_id": "letxuvgsevcafnuaoswu",
+
+  // Only the settings Traffix actually depends on are listed; the CLI applies
+  // its defaults for the rest. In particular `db.major_version` is omitted
+  // rather than guessed — set it to match the cloud project (Database ->
+  // Infrastructure) if you run the local stack, so local and production agree.
+  // See https://supabase.com/docs/guides/local-development/cli/config
+  "api": {
+    "enabled": true,
+    // Traffix exposes no custom schema over the Data API. The GeoJSON views
+    // and the RPCs it calls all live in `public`.
+    "schemas": ["public", "graphql_public"],
+    "extra_search_path": ["public", "extensions"],
+    // Observation queries are paginated in the application layer. This ceiling
+    // stops an unbounded request pulling an entire corridor's dataset.
+    "max_rows": 1000
+  }
+}

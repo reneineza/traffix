@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0008
+-- TRAFFIX · Migration 8 of 9 — 20261208107000_geojson_views.sql
 -- GeoJSON views and progress helpers
 -- ===========================================================================
 -- Why these views exist

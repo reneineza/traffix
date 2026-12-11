@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0003
+-- TRAFFIX · Migration 3 of 9 — 20261208102000_transport_network.sql
 -- Transport network: zones, stops, routes, alignments, road segments
 -- ===========================================================================
 -- All geometry uses SRID 4326 (WGS84 lon/lat). Distances are computed by

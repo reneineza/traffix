@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0004
+-- TRAFFIX · Migration 4 of 9 — 20261208103000_surveys_and_observations.sql
 -- Survey instruments, assignments, fieldwork tasks, observations
 -- ===========================================================================
 -- Design note on observation storage

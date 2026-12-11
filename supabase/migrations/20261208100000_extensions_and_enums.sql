@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0001
+-- TRAFFIX · Migration 1 of 9 — 20261208100000_extensions_and_enums.sql
 -- Extensions, schemas and enumerated types
 -- ===========================================================================
 -- Run order matters: this migration must execute before all others because it

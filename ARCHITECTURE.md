@@ -70,7 +70,7 @@ Three layers, in order of authority.
 
 ### 1. Row Level Security — the real boundary
 
-Migration `0006_rls_policies.sql`. Every application table has RLS enabled
+The `rls_policies` migration. Every application table has RLS enabled
 **and forced**, so policies apply to the table owner too. A mistake in a
 server route cannot quietly read across tenants.
 
@@ -193,7 +193,7 @@ with `ST_LineLocatePoint`.
 All geometry is SRID 4326. Distances cast to `geography` to get metres.
 
 Supabase serves geometry over REST as WKB hex, which the browser cannot use.
-Migration 0008 adds `*_geojson` views that project the same rows with geometry
+The `geojson_views` migration adds `*_geojson` views that project the same rows with geometry
 as GeoJSON plus plain lon/lat. **Each view is declared with
 `security_invoker = true`** — a view otherwise runs with its owner's
 privileges, which would be a hole straight through the tenancy boundary.

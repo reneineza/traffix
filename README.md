@@ -82,7 +82,7 @@ a project. Choose the region closest to where fieldwork will happen, so survey
 submissions have the lowest latency.
 
 Then enable PostGIS: **Database → Extensions**, search for `postgis`, enable.
-(Migration 0001 also enables it, so this is belt and braces.)
+(The first migration also enables it, so this is belt and braces.)
 
 ### 3. Configure the environment
 
@@ -108,7 +108,7 @@ overridable, so the platform is never locked to one mapping vendor — see
 
 ### 4. Apply the migrations
 
-In **numerical order**. Migration 0001 declares the enum types the later files
+In **filename order**. The first migration declares the enum types the later files
 depend on, so order matters.
 
 Either paste each file from `supabase/migrations/` into the SQL editor, or use

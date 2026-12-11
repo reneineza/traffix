@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0009
+-- TRAFFIX · Migration 9 of 9 — 20261208108000_invitation_resolution.sql
 -- Automatic invitation resolution
 -- ===========================================================================
 -- When somebody is invited to a project before they have an account, the

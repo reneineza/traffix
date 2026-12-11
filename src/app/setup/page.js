@@ -124,21 +124,29 @@ SUPABASE_SERVICE_ROLE_KEY=eyJ...`}
             </p>
           </Step>
 
-          <Step n={4} title="Run the migrations">
+          <Step n={4} title="Apply the migrations">
             <p>
-              Apply the SQL files in{" "}
-              <code className="font-mono text-data-xs">supabase/migrations/</code>{" "}
-              in numerical order. Either paste each file into the SQL editor in
-              the dashboard, or use the Supabase CLI:
+              The schema lives in{" "}
+              <code className="font-mono text-data-xs">supabase/migrations/</code>.
+              Files are named with the Supabase timestamp convention, and
+              filename order is apply order &mdash; the first migration declares
+              the enum types every later file depends on.
+            </p>
+            <p className="mt-3">
+              <strong>If you have connected this repository</strong> under
+              Supabase &rarr; Settings &rarr; Integrations &rarr; GitHub, with
+              &ldquo;Deploy to production&rdquo; enabled, migrations are applied
+              automatically when you push to the configured production branch.
+              Check the result under Database &rarr; Migrations.
+            </p>
+            <p className="mt-3">
+              <strong>Otherwise</strong>, apply them with the CLI, or paste each
+              file into the SQL editor in filename order:
             </p>
             <pre className="scroll-thin mt-3 overflow-x-auto rounded-control border border-border-subtle bg-navy-900 px-3 py-2.5 font-mono text-data-xs leading-relaxed text-navy-100">
 {`supabase link --project-ref your-ref
 supabase db push`}
             </pre>
-            <p className="mt-3">
-              Order matters: migration 0001 declares the enum types that the
-              later files depend on.
-            </p>
           </Step>
 
           <Step n={5} title="Restart and create your account">

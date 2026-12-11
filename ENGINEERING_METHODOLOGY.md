@@ -532,7 +532,7 @@ being tested.
 
 Enforced in three places with identical behaviour: the field form (immediate
 feedback), the offline queue (before a record is queued), and the server
-(`run_observation_checks`, migration 0007). The database rules are the
+(`run_observation_checks`, in the `submission_rpc` migration). The database rules are the
 authority; the client mirrors them so a surveyor is not sent away with a record
 that will be rejected.
 

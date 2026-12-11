@@ -9,7 +9,7 @@
  *   3. On the server, in `submit_observation` and `run_observation_checks`.
  *
  * Sharing one implementation is what keeps those three in agreement. The
- * database rules in migration 0007 are the authority; the checks here mirror
+ * database rules in the `submission_rpc` migration are the authority; they mirror
  * them so the surveyor is not sent away with a record that will be rejected.
  *
  * ERRORS vs WARNINGS

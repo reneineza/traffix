@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0007
+-- TRAFFIX · Migration 7 of 9 — 20261208106000_submission_rpc.sql
 -- Idempotent observation submission + server-side quality checks
 -- ===========================================================================
 -- Why an RPC rather than plain table inserts

@@ -14,7 +14,7 @@ import "server-only";
  * --------
  * PostGIS geometry columns come back from the REST API as WKB hex, which is
  * not useful in the browser. Where geometry is needed, these queries select it
- * through the database functions declared in migration 0008, which return
+ * through the database functions declared in the `geojson_views` migration, which return
  * GeoJSON.
  */
 
@@ -69,7 +69,7 @@ export async function getRoute(projectId, routeId) {
 /**
  * Stops for a project, with their coordinates as plain numbers.
  *
- * Uses the `stops_geojson` view (migration 0008) so the point geometry arrives
+ * Uses the `stops_geojson` view so the point geometry arrives
  * as usable longitude and latitude rather than WKB.
  */
 export async function getStops(projectId, { routeId = null } = {}) {

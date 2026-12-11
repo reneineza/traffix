@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0002
+-- TRAFFIX · Migration 2 of 9 — 20261208101000_identity_and_projects.sql
 -- Identity, organisations, projects, groups
 -- ===========================================================================
 

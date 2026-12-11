@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TRAFFIX · Migration 0005
+-- TRAFFIX · Migration 5 of 9 — 20261208104000_analysis_scenarios_reports.sql
 -- Scenarios, analysis runs, results, reports, audit log
 -- ===========================================================================
 
