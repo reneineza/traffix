@@ -291,10 +291,13 @@ export async function getProjectMembers(projectId) {
   const supabase = await createClient();
   if (!supabase) return [];
 
+  // The embed names the foreign key explicitly. project_members has TWO
+  // foreign keys to profiles — `user_id` and `added_by` — so a bare
+  // `profiles(...)` is ambiguous and PostgREST refuses the request outright.
   const { data, error } = await supabase
     .from("project_members")
     .select(
-      "id, role, added_at, user_id, profiles(id, full_name, email, job_title, external_ref)"
+      "id, role, added_at, user_id, profiles!project_members_user_id_fkey(id, full_name, email, job_title, external_ref)"
     )
     .eq("project_id", projectId);
 

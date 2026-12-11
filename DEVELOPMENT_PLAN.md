@@ -2,17 +2,114 @@
 
 Status of the Traffix build: what works, what does not, and what is next.
 
-Last updated: 8 December 2026
+Last updated: 11 December 2026
+
+---
+
+## Audit — 11 December 2026
+
+The repository was connected to the Supabase project (`letxuvgsevcafnuaoswu`,
+`eu-north-1`) with GitHub deployment enabled, so the schema now reaches a real
+database on push. That prompted an audit of the code against its own schema
+and policies, looking for the things that only fail on first real contact.
+
+### Classification
+
+| Area | Status | Note |
+| --- | --- | --- |
+| Engineering calculations | **Fully functional** | Pure, isolated, 244 tests. No database dependency |
+| Survey validation | **Fully functional** | Shared by form, queue and server |
+| Permission model | **Fully functional** | Role matrix tested, including enforcement declarations |
+| Offline queue and IndexedDB | **Partially functional** | Logic complete; never exercised against a real network loss |
+| Database schema + RLS | **Requires external configuration** | Written and now deploying; policies unexercised |
+| Auth flow | **Requires external configuration** | Needs API keys before anything can sign in |
+| Project / network / survey CRUD | **Requires external configuration** | Server actions written; no write has reached a real table |
+| Analysis pages | **Partially functional** | Calculations verified; the queries feeding them are not |
+| GIS workspace | **Partially functional** | Renders; untested against real PostGIS GeoJSON output |
+| Report generation | **Partially functional** | Builds documents; no chart images, no Storage persistence |
+| Members page | **Was broken — now fixed** | See finding 1 |
+| Observation flagging | **Was broken — now fixed** | See finding 2 |
+| Invitation acceptance | **Was broken — now fixed** | See finding 3 |
+
+The honest summary: the parts that do not touch the database are genuinely
+verified. The parts that do are written but still unproven, and the three
+findings below are what that gap was already hiding.
+
+### Finding 1 — Members page could never load
+
+`getProjectMembers` embedded `profiles(...)` on `project_members`. That table
+has **two** foreign keys to `profiles`, `user_id` and `added_by`. PostgREST
+cannot resolve an ambiguous embed and refuses the whole request, so the page
+would have failed the first time anyone opened it.
+
+Fixed by naming the key: `profiles!project_members_user_id_fkey(...)`.
+
+A manual sweep found this one but missed a second candidate, so the check is
+now automated — `src/lib/data/embeds.test.js` derives the ambiguous pairs from
+the migrations and fails on any unhinted embed of one. Verified non-vacuous by
+reintroducing the bug and confirming the test fails with the exact fix named.
+
+### Finding 2 — Flagging silently did nothing for surveyors
+
+`run_observation_checks` ends by moving an observation from `raw` to `flagged`
+when an error-level issue is outstanding. It ran as `security invoker`, and
+`UPDATE` on `survey_observations` is restricted to `can_manage_project()`.
+
+A surveyor submitting their own record therefore updated **zero rows** — no
+error raised, no flag set. The issue row was created, so the data existed, but
+the envelope never reflected it and the review queue under-reported precisely
+the records most in need of review.
+
+Fixed by running the function as `security definer`, with an explicit
+`has_project_access()` check added at the top — without one, definer rights
+would let any caller raise issues against another project's observations.
+
+### Finding 3 — Invitation acceptance depended on an unverified privilege
+
+Both invitation paths insert membership rows on the invitee's behalf, and
+neither the invitee nor the signup trigger satisfies any existing write policy
+on `project_members`, `organisation_members` or `group_members`. Both
+functions are `security definer`, so they only worked if the owning role holds
+`BYPASSRLS` — and `force row level security` is enabled here deliberately so
+that owner rights are *not* a backdoor.
+
+Whether Supabase's `postgres` role holds `BYPASSRLS` was not verified, and the
+failure modes were bad in both directions: either signup aborts outright, or
+invitations silently never resolve.
+
+Three changes, so the outcome no longer depends on it:
+
+1. Narrow RLS policies grant the specific right — you may add **yourself** to
+   a project, organisation or group when you hold a valid unexpired invitation
+   saying so. The invitation is the authorisation. The organisation policy
+   pins the role to `org_member`, so an invitation can never confer admin.
+2. The signup trigger now resolves each invitation in its own exception block.
+   A failure leaves it pending instead of aborting account creation.
+3. `claim_my_invitations()` — defined in the schema but **never called from
+   the application** — is now wired into sign-in and sign-up, with a
+   "Check for invitations" recovery action on the empty projects page for
+   anyone invited after they last signed in.
+
+### Not yet verifiable
+
+Everything below needs the database and credentials in place, and is
+explicitly *not* claimed to work:
+
+- Whether the migrations applied cleanly through the GitHub integration
+- Whether any RLS policy behaves as written under a real session
+- Whether a project can actually be created, a survey submitted, a record reviewed
+- Whether PostGIS GeoJSON output renders in the map components
+- Whether the offline queue survives genuine network loss on a phone
 
 ---
 
 ## Current state
 
 Phases 1–5 of the roadmap are implemented. The application builds clean, lints
-clean, and passes 241 tests.
+clean, and passes 244 tests.
 
 ```
-28 routes · 9 migrations · 241 tests passing
+28 routes · 10 migrations · 244 tests passing
 ```
 
 ---

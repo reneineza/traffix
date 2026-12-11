@@ -59,6 +59,42 @@ export async function getCurrentUser() {
 }
 
 /**
+ * Claim any invitations addressed to the signed-in user's e-mail address.
+ *
+ * Invitations are matched by e-mail, so somebody can be invited before they
+ * have an account. Two things resolve them:
+ *
+ *   - a trigger on `profiles`, which fires at signup;
+ *   - this function, called after sign-in.
+ *
+ * The trigger runs before any JWT exists, so it cannot satisfy the row-level
+ * policies that let an invitee add themselves, and it is written to leave an
+ * invitation pending rather than fail the signup. This call is what picks
+ * those up — here the user has a session, so the acceptance policies apply.
+ *
+ * Deliberately non-throwing. A failure to claim must never block a sign-in:
+ * the invitation stays pending and the next attempt retries it.
+ *
+ * @returns {Promise<number>} how many invitations were claimed
+ */
+export async function claimPendingInvitations() {
+  try {
+    const supabase = await createClient();
+    if (!supabase) return 0;
+
+    const { data, error } = await supabase.rpc("claim_my_invitations");
+    if (error) {
+      console.error("[traffix] could not claim invitations", error.message);
+      return 0;
+    }
+    return typeof data === "number" ? data : 0;
+  } catch (error) {
+    console.error("[traffix] could not claim invitations", error);
+    return 0;
+  }
+}
+
+/**
  * Require an authenticated user, or redirect to sign-in.
  * `returnTo` brings the user back where they were after signing in.
  */

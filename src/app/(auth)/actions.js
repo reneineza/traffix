@@ -14,6 +14,7 @@ import * as z from "zod";
 
 import { createClient } from "@/lib/supabase/server.js";
 import { isSupabaseConfigured } from "@/lib/supabase/config.js";
+import { claimPendingInvitations } from "@/lib/auth/guards.js";
 
 const NOT_CONFIGURED = {
   error:
@@ -88,6 +89,11 @@ export async function signUpAction(_prevState, formData) {
     };
   }
 
+  // A session was returned, so e-mail confirmation is off and the account is
+  // usable now. Claim invitations before the first page renders, so an invited
+  // student lands on their project rather than an empty dashboard.
+  await claimPendingInvitations();
+
   revalidatePath("/", "layout");
   redirect("/overview");
 }
@@ -115,6 +121,11 @@ export async function signInAction(_prevState, formData) {
     // that distinction tells an attacker which addresses are registered.
     return { error: "That email address and password do not match an account." };
   }
+
+  // Pick up any invitation addressed to this e-mail. Someone invited before
+  // they had an account joins here, on their first sign-in; the signup trigger
+  // cannot always do it, because it runs before a session exists.
+  await claimPendingInvitations();
 
   const next = formData.get("next");
   const target =

@@ -4,6 +4,7 @@ import { FolderKanban, Plus } from "lucide-react";
 import { getAccessibleProjects } from "@/lib/auth/guards.js";
 import { PROJECT_ROLES } from "@/lib/auth/permissions.js";
 import { formatDate, humaniseEnum } from "@/lib/utils.js";
+import { InvitationCheck } from "./invitation-check.js";
 import {
   Alert,
   Badge,
@@ -50,12 +51,15 @@ export default async function ProjectsPage({ searchParams }) {
         <EmptyState
           icon={FolderKanban}
           title="No projects yet"
-          description="Create a project to begin. The corridor study template sets up the Kanogo–Nyabugogo study with its five survey groups and route assignments."
+          description="Create a project to begin. The corridor study template sets up the Kanogo–Nyabugogo study with its five survey groups and route assignments. If you were invited to an existing project, check for the invitation instead."
           action={
-            <LinkButton href="/projects/new" variant="primary">
-              <Plus className="size-4" aria-hidden />
-              Create a project
-            </LinkButton>
+            <div className="flex flex-col items-center gap-3">
+              <LinkButton href="/projects/new" variant="primary">
+                <Plus className="size-4" aria-hidden />
+                Create a project
+              </LinkButton>
+              <InvitationCheck />
+            </div>
           }
         />
       ) : (

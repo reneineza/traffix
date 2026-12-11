@@ -10,6 +10,7 @@ import * as z from "zod";
 
 import { createClient } from "@/lib/supabase/server.js";
 import {
+  claimPendingInvitations,
   getCurrentUser,
   recordAudit,
   requireUser,
@@ -632,4 +633,30 @@ function str(value) {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed === "" ? null : trimmed;
+}
+
+/**
+ * Check for invitations addressed to the signed-in user.
+ *
+ * Sign-in already does this, so it is only needed when somebody is invited
+ * *after* they last signed in — they would otherwise sit on an empty project
+ * list with no way to understand why, short of signing out and back in.
+ */
+export async function checkForInvitationsAction() {
+  await requireUser("/projects");
+
+  const claimed = await claimPendingInvitations();
+
+  revalidatePath("/projects");
+  revalidatePath("/overview");
+  revalidatePath("/", "layout");
+
+  return {
+    success: true,
+    claimed,
+    message:
+      claimed > 0
+        ? `Found ${claimed} invitation${claimed === 1 ? "" : "s"}. The project${claimed === 1 ? " is" : "s are"} now listed below.`
+        : "No pending invitations for your email address. Ask the project manager to confirm they invited the address you signed up with.",
+  };
 }
